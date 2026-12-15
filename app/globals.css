@@ -1,0 +1,780 @@
+/* ==========================================================================
+   COLOURS AND SIZES
+   Change a value here and it updates everywhere on the site.
+   ========================================================================== */
+:root {
+  --bg: #f6f8f4;
+  --bg-soft: #eaf0e9;
+  --surface: #ffffff;
+  --ink: #24332b;
+  --muted: #5c6b62;
+  --line: #d9e2da;
+
+  --sage: #4f7a63;
+  --sage-dark: #3f6350;
+  --sage-tint: #dce7df;
+  --blush: #f9e1da;
+  --blush-deep: #e3a998;
+  --blush-ink: #7a3e2e;
+
+  --radius: 8px;
+  --max-width: 1080px;
+
+  /* The only gradients on the site. Replace either with a flat colour
+     (for example: var(--bg)) to remove it. */
+  --gradient-hero: linear-gradient(135deg, #e7efe7 0%, #f6f8f4 55%, #fbebe5 100%);
+  --gradient-soft: linear-gradient(180deg, #eaf0e9 0%, #f6f8f4 100%);
+}
+
+/* ==========================================================================
+   BASICS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   BUTTONS AND LINKS
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--sage-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border-color: var(--sage);
+  color: var(--sage-dark);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: var(--sage-tint);
+  transform: translateY(-1px);
+}
+
+.text-link {
+  color: var(--sage-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+.is-placeholder {
+  opacity: 0.65;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-menu ul {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-menu li a {
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-menu li a:hover {
+  color: var(--ink);
+}
+
+.nav-cta {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.nav-toggle {
+  display: none;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  padding: 80px 0 88px;
+  background: var(--gradient-hero);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  border: 8px solid var(--blush);
+  border-radius: 50%;
+  background: var(--sage-tint);
+  color: var(--sage-dark);
+  font-size: 3.6rem;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.headline {
+  max-width: 34ch;
+  margin: 12px 0 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.hero-intro {
+  max-width: 58ch;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+/* One gentle entrance when the page loads. Nothing else on the site moves by itself. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.photo,
+.hero-text {
+  animation: rise 0.7s ease both;
+}
+
+.hero-text {
+  animation-delay: 0.12s;
+}
+
+/* ==========================================================================
+   SECTIONS
+   ========================================================================== */
+.section {
+  padding: 88px 0;
+  scroll-margin-top: 64px;
+}
+
+.section-soft {
+  background: var(--bg-soft);
+}
+
+.section-gradient {
+  background: var(--gradient-soft);
+}
+
+.section-hero {
+  background: var(--gradient-hero);
+}
+
+.section-head {
+  max-width: 660px;
+  margin-bottom: 40px;
+}
+
+.section-head h2 {
+  font-size: 1.9rem;
+}
+
+.section-head h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sage), var(--blush-deep));
+}
+
+.section-intro {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose p + p {
+  margin-top: 18px;
+}
+
+.prose-line {
+  max-width: 56ch;
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   SHARED PIECES: chips, lists, timeline
+   ========================================================================== */
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.chip-completed {
+  border-color: var(--sage-tint);
+  background: var(--sage-tint);
+  color: var(--sage-dark);
+}
+
+.chip-in-progress {
+  border-color: var(--blush);
+  background: var(--blush);
+  color: var(--blush-ink);
+}
+
+.chip-current {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.timeline {
+  position: relative;
+  max-width: 720px;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.section-soft .timeline-item::before {
+  border-color: var(--bg-soft);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-item h3 {
+  font-size: 1.1rem;
+}
+
+.org {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.period {
+  margin-top: 2px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 0.92rem;
+}
+
+.timeline-item .bullets {
+  margin-top: 12px;
+}
+
+.subhead {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.rows .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows .row:first-child {
+  border-top: 0;
+}
+
+.row-title {
+  font-weight: 700;
+}
+
+.row-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.row-note {
+  margin-top: 4px;
+  max-width: 48ch;
+  font-size: 0.9rem;
+}
+
+.row-bullets {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ==========================================================================
+   CYBERSECURITY PANELS AND PROGRESS
+   ========================================================================== */
+.panel {
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.panel-note {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.progress + .progress {
+  margin-top: 18px;
+}
+
+.progress-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin: 8px 0 6px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.seg {
+  display: block;
+  flex-basis: 0;
+}
+
+.seg-completed {
+  background: var(--sage);
+}
+
+.seg-in-progress {
+  background: var(--blush-deep);
+}
+
+.seg-planned {
+  background: #c5d2c8;
+}
+
+.progress-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   PROJECTS
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.filter:hover {
+  border-color: var(--sage);
+}
+
+.filter[aria-pressed='true'] {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage);
+}
+
+.project h3 {
+  font-size: 1.1rem;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-category {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tools {
+  margin-top: auto;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.empty {
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   SKILLS
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px 28px;
+}
+
+.skill-group {
+  padding-top: 16px;
+  border-top: 2px solid var(--sage);
+}
+
+.skill-group h3 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.skill-group li {
+  padding: 4px 0;
+}
+
+.tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--blush-ink);
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   CONTACT AND FOOTER
+   ========================================================================== */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   TABLET AND MOBILE
+   ========================================================================== */
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 56px 0 64px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    justify-items: start;
+  }
+
+  .photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION: switches off every animation for people who ask for it
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .photo,
+  .hero-text {
+    animation: none;
+  }
+
+  .btn,
+  .project,
+  .filter,
+  .nav-menu li a {
+    transition: none;
+  }
+
+  .btn:hover,
+  .project:hover {
+    transform: none;
+  }
+}
