@@ -17,7 +17,7 @@ export default function Hero() {
               src={site.photo}
               alt={`Photo of ${site.name}`}
               fill
-              sizes="240px"
+              sizes="(max-width: 860px) 260px, 320px"
               priority
             />
           ) : (

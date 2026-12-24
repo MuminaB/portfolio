@@ -5,6 +5,7 @@ export type Role = {
   label: string;
   description?: string;
   details?: string[];
+  links?: { label: string; url: string }[];
 };
 
 export const roles: Role[] = [
@@ -15,6 +16,11 @@ export const roles: Role[] = [
     description:
       'A community supporting women and girls in technology, encouraging their participation and growth in the field.',
     details: ['Helped organise an event from the start, and also acted as a coach.'],
+    // Paste the full web addresses between the quotes.
+    links: [
+      { label: 'HackathonGirls main page', url: 'https://www.hackathongirls.org/' },
+      { label: 'Event page', url: 'https://workshop.hackathongirls.org/' },
+    ],
   },
   {
     title: 'Secretary',
@@ -22,8 +28,8 @@ export const roles: Role[] = [
     label: 'During university',
   },
   {
-    title: 'IPRO',
-    organisation: 'Gambian Students Association, RMU',
+    title: 'Executive roles',
+    organisation: 'IPRO',
     label: 'During university',
   },
 ];
@@ -42,3 +48,4 @@ export const achievements: Achievement[] = [
     detail: 'Team Gambia, FIRST Global Robotics Competition',
   },
 ];
+ 

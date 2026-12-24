@@ -39,5 +39,5 @@ export const interests: string[] = [
   'Understanding vulnerabilities and security controls',
 ];
 
-export const focusNote =
-  'I want to build practical cybersecurity skills while keeping coding requirements manageable.';
+// export const focusNote =
+//   'I want to build practical cybersecurity skills while keeping coding requirements manageable.';

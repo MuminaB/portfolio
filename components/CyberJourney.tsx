@@ -1,6 +1,6 @@
 import Section from './Section';
 import StatusChip from './StatusChip';
-import { courses, interests, focusNote } from '../data/cybersecurity';
+import { courses, interests, /*focusNote */} from '../data/cybersecurity';
 import { projects } from '../data/projects';
 import { Status } from '../data/types';
 
@@ -78,7 +78,7 @@ export default function CyberJourney() {
               <li key={interest}>{interest}</li>
             ))}
           </ul>
-          <p className="panel-note">{focusNote}</p>
+          {/* <p className="panel-note">{focusNote}</p> */}
         </div>
 
         <div className="panel">

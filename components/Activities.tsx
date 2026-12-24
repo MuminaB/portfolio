@@ -1,4 +1,5 @@
 import Section from './Section';
+import ProfileLink from './ProfileLink';
 import { roles, achievements } from '../data/activities';
 
 export default function Activities() {
@@ -11,30 +12,41 @@ export default function Activities() {
       <div className="grid-2">
         <div>
           <h3 className="subhead">Leadership and volunteering</h3>
-          <ul className="rows">
+          <ul>
             {roles.map((role) => (
-              <li className="row" key={role.title + role.organisation}>
-                <div>
-                  <p className="row-title">{role.title}</p>
-                  <p className="row-sub">{role.organisation}</p>
-                  {role.description && (
-                    <p className="row-note">{role.description}</p>
-                  )}
-                  {role.details && role.details.length > 0 && (
-                    <ul className="bullets row-bullets">
-                      {role.details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  )}
+              <li className="act-item" key={role.title + role.organisation}>
+                <div className="act-head">
+                  <div>
+                    <p className="act-title">{role.title}</p>
+                    <p className="act-org">{role.organisation}</p>
+                  </div>
+                  <span
+                    className={
+                      role.label === 'Current' ? 'chip chip-current' : 'chip'
+                    }
+                  >
+                    {role.label}
+                  </span>
                 </div>
-                <span
-                  className={
-                    role.label === 'Current' ? 'chip chip-current' : 'chip'
-                  }
-                >
-                  {role.label}
-                </span>
+                {role.description && (
+                  <p className="act-text">{role.description}</p>
+                )}
+                {role.details?.map((detail) => (
+                  <p className="act-text" key={detail}>
+                    {detail}
+                  </p>
+                ))}
+                {role.links && role.links.length > 0 && (
+                  <div className="act-links">
+                    {role.links.map((link) => (
+                      <ProfileLink
+                        key={link.label}
+                        label={link.label}
+                        url={link.url}
+                      />
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -42,14 +54,16 @@ export default function Activities() {
 
         <div>
           <h3 className="subhead">Achievements</h3>
-          <ul className="rows">
+          <ul>
             {achievements.map((item) => (
-              <li className="row" key={item.year + item.title}>
-                <div>
-                  <p className="row-title">{item.title}</p>
-                  <p className="row-sub">{item.detail}</p>
+              <li className="act-item" key={item.year + item.title}>
+                <div className="act-head">
+                  <div>
+                    <p className="act-title">{item.title}</p>
+                    <p className="act-org">{item.detail}</p>
+                  </div>
+                  <span className="chip">{item.year}</span>
                 </div>
-                <span className="chip">{item.year}</span>
               </li>
             ))}
           </ul>
@@ -58,3 +72,4 @@ export default function Activities() {
     </Section>
   );
 }
+ 

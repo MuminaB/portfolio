@@ -12,11 +12,7 @@ export const education: EducationItem[] = [
     title: 'BSc Computer Engineering',
     institution: 'Regional Maritime University, Ghana',
     period: 'January 2022 – June 2025',
-  },
-  {
-    title: 'Gambia Government Scholars Engineering Awards',
-    institution: 'Regional Maritime University, Ghana',
-    note: 'Awarded to pursue the BSc in Computer Engineering.',
+    note: 'Supported by the Gambia Government Scholars Engineering Awards.',
   },
   {
     title: 'Introduction to Software Engineering',
@@ -24,3 +20,4 @@ export const education: EducationItem[] = [
     period: 'October 2023 – March 2024',
   },
 ];
+ 
