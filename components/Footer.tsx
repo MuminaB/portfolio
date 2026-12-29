@@ -7,6 +7,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
+        <p>Last updated {site.lastUpdated}</p>
       </div>
     </footer>
   );

@@ -18,4 +18,6 @@ export const site = {
 
   linkedin: 'https://www.linkedin.com/in/muminatoubarrow1/',
   github: 'https://github.com/MuminaB',
+    // change after an update
+  lastUpdated: 'December 2026',
 };
